@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はなちゃんが出てくる しまじろうアニメ リスト</title>
+<style>
+  :root{--pink:#e8618c;--pink2:#fde4ec;--ink:#333;--sub:#777;--line:#eee;--prime:#1a98ff;--asobo:#f08a24;--yt:#e62117}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Hiragino Maru Gothic ProN","BIZ UDPGothic","Meiryo",sans-serif;color:var(--ink);background:#fffafc}
+  header{background:var(--pink);color:#fff;padding:18px 16px 14px}
+  header h1{margin:0;font-size:1.3rem}
+  header p{margin:6px 0 0;font-size:.85rem;opacity:.95}
+  .wrap{max-width:980px;margin:0 auto;padding:12px}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.8rem;color:var(--sub);margin:8px 0 12px}
+  .bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}
+  .bar span{font-size:.8rem;color:var(--sub);margin-right:2px}
+  .bar button{border:1px solid #ddd;background:#fff;border-radius:999px;padding:6px 12px;font-size:.85rem;cursor:pointer}
+  .bar button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+  .badge{display:inline-block;font-size:.7rem;font-weight:bold;padding:2px 7px;border-radius:999px;color:#fff;white-space:nowrap}
+  .b-prime{background:var(--prime)} .b-asobo{background:var(--asobo)} .b-yt{background:var(--yt)}
+  .role{display:inline-block;font-size:.72rem;padding:2px 7px;border-radius:6px;white-space:nowrap}
+  .r3{background:#ffd6e3;color:#b3164a;font-weight:bold} .r2{background:#fff0c2;color:#8a5a00} .r1{background:#eef1f4;color:#555}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:.88rem}
+  th{background:var(--pink2);font-size:.78rem;color:#a33;position:sticky;top:0;z-index:1;cursor:pointer;user-select:none}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  td a{color:var(--ink);text-decoration:none;font-weight:bold}
+  td a:hover{color:var(--pink);text-decoration:underline}
+  .series{font-size:.75rem;color:var(--sub)}
+  .syn{font-size:.75rem;color:var(--sub);margin-top:2px}
+  tr.seen td{opacity:.45}
+  input[type=checkbox]{width:18px;height:18px;accent-color:var(--pink)}
+  .count{font-size:.85rem;color:var(--sub);margin:6px 0}
+  .note{font-size:.78rem;color:var(--sub);line-height:1.6;margin-top:16px;background:#fff;border-radius:10px;padding:10px 14px}
+  @media (max-width:640px){.hide-sp{display:none} th,td{padding:7px 5px;font-size:.82rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌸 はなちゃんが出てくる しまじろうアニメ</h1>
+  <p>YouTube公式・Prime Video（プライム見放題／しまじろう と あそぼ）をまとめたリスト ｜ 2026年12月4日 調べ</p>
+</header>
+<div class="wrap">
+  <div class="legend">
+    <span><span class="badge b-prime">プライム</span> プライム会員だけで見られる</span>
+    <span><span class="badge b-asobo">あそぼ</span> 「しまじろう と あそぼ」契約中だけ見られる</span>
+    <span><span class="badge b-yt">YouTube</span> 無料（公式チャンネル）</span>
+  </div>
+  <div class="legend">
+    <span>はなちゃん度：</span>
+    <span><span class="role r3">主役</span> ほぼずっと出る</span>
+    <span><span class="role r2">準主役</span> 半分くらい</span>
+    <span><span class="role r1">登場</span> ちょっと出る</span>
+  </div>
+
+  <div class="bar" id="fSrc">
+    <span>見られる場所</span>
+    <button data-v="all" class="on">すべて</button>
+    <button data-v="prime">プライム</button>
+    <button data-v="asobo">あそぼ</button>
+    <button data-v="yt">YouTube</button>
+  </div>
+  <div class="bar" id="fRole">
+    <span>はなちゃん度</span>
+    <button data-v="all" class="on">すべて</button>
+    <button data-v="3">主役だけ</button>
+    <button data-v="2">準主役以上</button>
+  </div>
+  <div class="bar" id="fSeen">
+    <span>見た？</span>
+    <button data-v="all" class="on">すべて</button>
+    <button data-v="unseen">まだ見てない</button>
+  </div>
+  <div class="count" id="count"></div>
+
+  <table>
+    <thead><tr>
+      <th style="width:34px">見た</th>
+      <th data-k="title">タイトル</th>
+      <th data-k="src" style="width:80px">場所</th>
+      <th data-k="dur" class="num" style="width:64px">時間</th>
+      <th data-k="role" style="width:70px">はなちゃん度</th>
+      <th data-k="hana" class="num" style="width:78px">はなちゃん<br>出てる目安</th>
+    </tr></thead>
+    <tbody id="tb"></tbody>
+  </table>
+
+  <div class="note">
+    <b>メモ</b><br>
+    ・「はなちゃん出てる目安」は実際に測った時間ではありません。タイトルとあらすじからの<b>だいたいの予想</b>です（主役≒7〜8割、準主役≒半分、登場≒2割で計算）。<br>
+    ・YouTubeの16分・32分の動画は、たいてい2〜4話をつなげたものです。そのうち、はなちゃんが中心の話の分だけを目安にしています。<br>
+    ・プライムの「プライム」マークの2話は、各シリーズの1〜3話だけの「お試し見放題」枠です。<br>
+    ・「あそぼ」の作品は、「しまじろう と あそぼ」チャンネルの契約が終わると見られなくなります。見たい回は契約中に見ておくのがおすすめです。<br>
+    ・「見た」のチェックは、このブラウザに保存されます。
+  </div>
+</div>
+
+<script>
+const P = id => "https://www.amazon.co.jp/gp/video/detail/" + id;
+const Y = id => "https://www.youtube.com/watch?v=" + id;
+const PS = {
+  "わお！ シーズン1":"B0DXPVD6DM","わお！ シーズン4":"B0DJM1T8HH","わお！ シーズン5":"B0D6JTH65C",
+  "わお！ 2018":"B0DZCJV848","わお！ 2019":"B0F4KD4VM2","わお！ 2020はる":"B0F33SCMWK","わお！ 2020なつ":"B0F2NCNKVR",
+  "わお！ 2020あき":"B0F4RSJF3Q","わお！ 2020ふゆ":"B0DF856T2D","わお！ 2021-1":"B0BX1ZXTCW","わお！ 2021-2":"B0B6RSM3PP",
+  "わお！ 2021-3":"B0B8KWD419","わお！ 2021-4":"B0CBFR7Y8H","わお！ 2022":"B0D561N53F","わお！ 2023":"B0DTKWC4K4",
+  "わお！ 2024":"B0GJMPR5G5","しましまとらのしまじろう":"B0FQX9Z9C8","しまじろう3DCGエディション":"B0CH5FYJBD"
+};
+// [series, no, title, minutes, role(3主役/2準主役/1登場), src, synopsis]
+const prime = [
+ ["わお！ シーズン1",3,"ようせい みつけた？",8,3,"prime","絵本の妖精に会いたいはなちゃんが、ドキドキ森へ"],
+ ["わお！ シーズン1",15,"はなちゃんバス しゅっぱつ！",8,3,"asobo","バスに乗りたいはなちゃんのために、みんなで「はなちゃんバス」を作る"],
+ ["わお！ シーズン1",24,"ニュースをさがせ",8,2,"asobo","はなちゃんと一緒に、おもしろいニュースを探しに行く"],
+ ["わお！ シーズン1",26,"もしもし そうだんしつ",8,2,"asobo","はなちゃんのおもちゃを壊してしまったしまじろう"],
+ ["わお！ シーズン1",36,"はなちゃんの ポシェット",8,3,"asobo","宝物でいっぱいのポシェットに、ハートの石を入れたい"],
+ ["わお！ シーズン1",43,"やさしい おに",8,1,"asobo","節分。ぽんたろうが鬼退治に出かける"],
+ ["わお！ シーズン1",48,"ちいさな はなの おひめさま",8,3,"asobo","庭で妖精のような女の子「フフたん」を見つけたはなちゃん"],
+ ["わお！ シーズン1",60,"はなちゃんの おねえちゃん！？",8,3,"asobo","しまじろうに置いていかれて、ご機嫌ななめのはなちゃん"],
+ ["わお！ シーズン1",68,"がんばれ たあたん！",8,2,"asobo","家族で海へ。ウミガメの赤ちゃんとの出会い"],
+ ["わお！ シーズン1",71,"しましまが いっぱい！",8,2,"asobo","お盆に、田舎のおじいちゃんの家へ"],
+ ["わお！ シーズン1",81,"ちいさな おんがえし",8,1,"asobo","森の材料で工作するネイチャーゲーム"],
+ ["わお！ シーズン1",84,"はじめての おつかい",8,2,"asobo","ポテトサラダが食べたい！と言い出したはなちゃん"],
+ ["わお！ シーズン1",90,"はなちゃんと ゆきうさぎ",8,3,"asobo","一面の雪景色。はなちゃんとゆきうさぎ"],
+ ["わお！ シーズン4",2,"はなちゃんと しろたん",8,3,"asobo",""],
+ ["わお！ シーズン4",28,"はなちゃんが おかあさん？",8,3,"asobo",""],
+ ["わお！ シーズン4",39,"はなちゃん おとなになる",8,3,"asobo",""],
+ ["わお！ シーズン4",40,"はなちゃんと あかちゃん",8,3,"asobo",""],
+ ["わお！ シーズン4",49,"はなちゃんの さくらだいついせき",8,3,"asobo",""],
+ ["わお！ シーズン5",6,"はなちゃんと こいのぼり",8,3,"asobo","しまわれたこいのぼりを、こっそりピクニックへ"],
+ ["わお！ シーズン5",11,"がんばれ！ おとうさん",8,2,"asobo","父の日に、はなちゃんと肩たたき券を作る"],
+ ["わお！ シーズン5",18,"かえってきた たあたん",8,2,"asobo","海で、はなちゃんが前に出会ったウミガメと再会"],
+ ["わお！ シーズン5",24,"おにいちゃんは スーパースター",8,2,"asobo","にゃっきい・にいすけと、はなちゃんと遊ぶ"],
+ ["わお！ シーズン5",26,"おつきさま みえた！",8,1,"asobo","十五夜なのにくもり空"],
+ ["わお！ シーズン5",35,"おかあさんの かぜ",8,2,"asobo","風邪のお母さんのかわりに、はなちゃんと遊ぶ"],
+ ["わお！ シーズン5",45,"はなちゃんの えいがかん",8,3,"asobo","家族で映画を観に行く日"],
+ ["わお！ シーズン5",48,"はなちゃんの たんじょうび",8,3,"asobo","しまじろうが、花束と花冠をプレゼント"],
+ ["わお！ 2018",1,"つづけるって むずかしい",8,2,"asobo","はなちゃんと花壇のお世話"],
+ ["わお！ 2018",3,"なりたい！ パンやさん",8,3,"asobo","お店屋さんごっこに夢中のはなちゃん、パン屋さんに"],
+ ["わお！ 2018",11,"おとうさんの ひみつきち",8,1,"asobo","はなちゃんの熱で、お出かけが中止に"],
+ ["わお！ 2018",16,"やさしい？ しまじろう",8,2,"asobo","はなちゃんにおもちゃを貸してあげるしまじろう"],
+ ["わお！ 2018",17,"たのしい キャンプ",8,1,"asobo","家族でキャンプ"],
+ ["わお！ 2018",20,"イルカの ももちゃん",8,1,"asobo","家族で水族館へ"],
+ ["わお！ 2018",22,"しまじろう ひとりたび？",8,2,"asobo","敬老の日に、はなちゃんと絵をプレゼント"],
+ ["わお！ 2018",31,"はなちゃんと ミノムシさん",8,3,"asobo","庭でミノムシを見つけたはなちゃん"],
+ ["わお！ 2019",4,"はなちゃんの いちごプリンセス",8,3,"asobo","いちご狩りへ"],
+ ["わお！ 2019",8,"いちばんの おにいちゃんはだれ？",8,2,"asobo","はなちゃんとけんか"],
+ ["わお！ 2019",31,"はなちゃん ポリス",8,3,"asobo","「子ども一日ポリス」に選ばれたはなちゃん"],
+ ["わお！ 2019",37,"ウイルスを やっつけろ！",8,2,"asobo","はなちゃんとお母さんがインフルエンザに"],
+ ["わお！ 2020はる",1,"ふたりの たんじょうび",8,2,"asobo","はなちゃんとにゃっきいのお誕生日"],
+ ["わお！ 2020はる",3,"はなちゃん ちゃれんじえんへいく",8,3,"asobo","ちゃれんじ園に体験入園"],
+ ["わお！ 2020はる",4,"でっかい かいなのだ",8,1,"asobo","家族で潮干狩り"],
+ ["わお！ 2020はる",5,"はなちゃんの プレゼント",8,3,"asobo","お仕事で忙しいお母さんへ"],
+ ["わお！ 2020なつ",1,"おとうたんと ぽーん！",8,3,"asobo","はなちゃんもお父さんとサッカーしたい"],
+ ["わお！ 2020なつ",6,"ふしぎな ちょうちょう",8,1,"asobo","家族でキャンプ"],
+ ["わお！ 2020あき",7,"ようせい ハナチッチ",8,3,"asobo","森の奥に迷い込んだはなちゃん"],
+ ["わお！ 2020ふゆ",3,"はなちゃんは なかない",8,3,"asobo","泣かないでお留守番できるかな"],
+ ["わお！ 2020ふゆ",5,"なんでもごっこ！",8,1,"asobo","ヒーローごっこ・怪獣ごっこ"],
+ ["わお！ 2020ふゆ",11,"はなちゃんの おとしもの",8,3,"asobo","お散歩中に大事な物を落としてしまった"],
+ ["わお！ 2021-1",3,"おかあさん ファイト！",8,1,"asobo","家族で自然公園へ"],
+ ["わお！ 2021-1",8,"まねっこ はなちゃん",8,3,"asobo","なんでもしまじろうのまねをしたいはなちゃん"],
+ ["わお！ 2021-2",4,"はなちゃん おねえさん",8,3,"asobo","なんでも自分でやりたいはなちゃん"],
+ ["わお！ 2021-2",8,"おおきくなったら なにになる？",8,1,"asobo","大人になったら何になりたい？"],
+ ["わお！ 2021-3",8,"はなちゃんと いっしょ",8,3,"asobo","ぽんたろうの家でかくれんぼ"],
+ ["わお！ 2021-4",10,"おにいちゃん やーめた",8,2,"asobo","お兄ちゃんは損してばかり！？"],
+ ["わお！ 2021-4",13,"ひみつの ひみつ",8,1,"asobo","とりっぴいと「ふたりだけの秘密」"],
+ ["わお！ 2022",1,"はなちゃんには ないしょ",8,3,"asobo","サプライズでお誕生日パーティー"],
+ ["わお！ 2022",3,"みつばち すごい！",8,2,"asobo","はなちゃんと桃の農園へ"],
+ ["わお！ 2022",10,"はみがき シュッシュッ！",8,3,"asobo","歯みがきがイヤになったはなちゃん"],
+ ["わお！ 2022",24,"みんなで ボッチャ！",8,1,"asobo","ボール遊び「ボッチャ」"],
+ ["わお！ 2022",27,"なぞの ぺったんこたん？",8,1,"asobo","川原で落ち葉拾い"],
+ ["わお！ 2022",28,"にてる？ おかあさん",8,2,"asobo","アルバムに、はなちゃんそっくりの女の子"],
+ ["わお！ 2022",34,"おじいたんと じいじ",8,1,"asobo","おじいちゃん・おばあちゃんが4人そろって"],
+ ["わお！ 2022",35,"はなねーたんと ハイハイあかちゃん",8,3,"asobo","親戚の赤ちゃんを預かる"],
+ ["わお！ 2022",41,"はなちゃんと おとうさん",8,3,"asobo","お父さんとふたりで過ごす日"],
+ ["わお！ 2022",44,"まるまるてんてん なーんだ？",8,2,"asobo","はなちゃんの絵でなぞなぞ"],
+ ["わお！ 2022",45,"はるを さがそう！",8,1,"asobo","おじいさんと春さがし"],
+ ["わお！ 2023",1,"かぞくで おでかけ",8,1,"asobo","家族で自然公園へ"],
+ ["わお！ 2023",4,"きれいに さいたら",8,1,"asobo","水仙の球根を育てる"],
+ ["わお！ 2023",9,"ホタル みれるかな",8,1,"asobo","ホタルを見に行く"],
+ ["わお！ 2023",13,"はくぶつかんで わお！",8,2,"asobo","はなちゃんと博物館へ"],
+ ["わお！ 2023",19,"はなちゃんと ふしぎなタマゴ 〜ぜんぺん〜",8,3,"asobo","ドキドキ森で大きなタマゴを発見"],
+ ["わお！ 2023",20,"はなちゃんと ふしぎなタマゴ 〜こうへん〜",8,3,"asobo","生まれたのはティラノサウルスの赤ちゃん！"],
+ ["わお！ 2023",28,"ゆめみる あかちゃん",8,2,"asobo","くうまくんが遊びに来て、はなちゃん大喜び"],
+ ["わお！ 2023",33,"おいしゃさん たのしいよ",8,3,"asobo","健康診断に行きたくないはなちゃん"],
+ ["わお！ 2023",35,"おやさい ぎょうざ！",8,2,"asobo","はなちゃんと野菜を収穫"],
+ ["わお！ 2023",42,"はなちゃんと ぼよんぐり",8,3,"asobo","ドキドキ森で、はなちゃんとバケラッチたち"],
+ ["わお！ 2024",1,"プレゼント なにがいい？",8,2,"asobo","はなちゃんの誕生日プレゼント選び"],
+ ["わお！ 2024",22,"はなちゃんの こうつうあんぜん",8,3,"asobo","交通安全クイズで、はなちゃんは全部○に"],
+ ["わお！ 2024",28,"プリンセス はなちゃん",8,3,"asobo","プリンセスのお茶会"],
+ ["わお！ 2024",37,"おかあさん あまえんぼ？",8,3,"asobo","忙しいお母さんを思いやるはなちゃん"],
+ ["わお！ 2024",42,"いきたい！ コンサート",8,2,"asobo","はなちゃんとマシュマロコロロンのコンサートへ"],
+ ["しましまとらのしまじろう",2,"はなちゃんのぼうけん",10,3,"prime",""],
+ ["しましまとらのしまじろう",12,"はなちゃんバチ",10,3,"asobo",""],
+ ["しましまとらのしまじろう",19,"はなちゃんの夏",10,3,"asobo",""],
+ ["しましまとらのしまじろう",34,"おさんぽはなちゃん",10,3,"asobo",""],
+ ["しましまとらのしまじろう",40,"はなちゃんがお兄ちゃん?",10,3,"asobo",""],
+ ["しましまとらのしまじろう",77,"はなちゃんのおともだち",10,3,"asobo",""],
+ ["しましまとらのしまじろう",83,"はなちゃんとのやくそく",10,3,"asobo",""],
+ ["しましまとらのしまじろう",133,"きせかえはなちゃん",10,3,"asobo",""],
+ ["しましまとらのしまじろう",206,"はなちゃんとハナちゃん",23,3,"asobo","2006年度放送"],
+ ["しましまとらのしまじろう",214,"はなちゃんのにじ",23,3,"asobo","2006年度放送"],
+ ["しましまとらのしまじろう",245,"はなちゃんの気持ち",23,3,"asobo","2006年度放送"],
+ ["しまじろう3DCGエディション",2,"おたまじゃくしのタマちゃん",8,1,"asobo","お父さんがオタマジャクシを連れて帰ってきた"],
+ ["しまじろう3DCGエディション",3,"はなちゃんのさがしもの",8,3,"asobo","しまじろうにないしょで、何かを探すはなちゃん"],
+];
+// [videoId, title, minutes, role, hanaMinutes, note]
+const yt = [
+ ["FVamk08Iveg","【48分】しまじろうのわお！ はなちゃん特集",48,3,36,"はなちゃん回をまとめた特集"],
+ ["_qf8uWe8QH8","【40分総集編】はなちゃんの挑戦スペシャル",40,3,30,""],
+ ["fLvROCiLVIw","【32分】しまじろうとはなちゃん 兄弟仲良しまとめ（おにいちゃんの かわり 他）",32,2,16,""],
+ ["BuPl2N-WCtc","【32分】はなちゃんの ポシェット／ガオガオさんの うちゅうぐつ",32,2,10,"はなちゃん中心は前半の話"],
+ ["a35PexJyg1k","【32分】しまじろうアニメまとめ（はなちゃんと あかちゃん 他）",32,2,10,""],
+ ["UzAeYT-eRG4","【32分】「はなちゃんバス しゅっぱつ！」ほか",32,2,10,""],
+ ["Pq8LtEcVNl4","【16分】みんな、はなちゃんがだいすき！",16,3,12,""],
+ ["VYkdDTPFchc","【16分】がんばるはなちゃんまとめ（お手伝い・自立）",16,3,12,""],
+ ["O7uSkLJbnaY","【16分】雪のおはなしスペシャル（はなちゃんとゆきうさぎ・だいすき！ゆきまつり）",16,2,9,""],
+ ["aWN2KzRFlrI","【16分】しまじろうとはなちゃん兄弟まとめ（赤ちゃん・雪遊び）",16,2,8,""],
+ ["gui2DgJAF5Y","【16分】はなちゃんのたんじょうび",16,3,10,""],
+ ["HIkrMVZ9H_Q","【16分】はなちゃんバス しゅっぱつ！",16,3,10,""],
+ ["MR3DhG7nVSw","【16分】桜ヒラヒラ はなちゃんに桜を見せてあげたい！",16,3,10,""],
+ ["mHaICErHgP8","【16分】はなちゃんのポシェットには、たからものがいっぱい！",16,3,10,""],
+ ["yj7-b7znfSA","【16分】お花がよみがえる！？ふしぎな妖精と はなちゃん",16,3,10,""],
+ ["UWAgf_4RINs","【16分】はなちゃんのおもちゃを壊しちゃった！仲直りできるかな…？",16,2,8,""],
+ ["C9_-s2CUxTo","【16分】今日は一日、はなちゃんのおにいさん！",16,2,8,""],
+ ["7Z-OWk3w9do","【16分】ちいさな はなの おひめさま",16,3,10,""],
+ ["-G5XSrZi-fo","【16分】がんばれ たあたん！（海・はなちゃん）",16,2,7,""],
+ ["66Uuzd44zFQ","はなちゃんの たんじょうび",8,3,6,""],
+ ["Q6tlXlh85BA","はなちゃんと あかちゃん",8,3,6,""],
+ ["b_uHnclxRvs","はなちゃんと ゆきうさぎ",8,3,6,""],
+ ["vTo1397Zg9g","はなちゃんが おかあさん？",8,3,6,""],
+ ["OmSkzYv8RTI","ぼく おにいちゃんだもん（こどもちゃれんじ ぽけっと・2〜3歳向け）",4,2,2,""],
+];
+const ratio = {3:.75,2:.5,1:.2};
+const rows = [
+  ...prime.map(([s,n,t,m,r,src,syn])=>({id:"p:"+s+":"+n,series:s,title:n+". "+t,dur:m,role:r,src,syn,
+    hana:Math.max(1,Math.round(m*ratio[r])),url:P(PS[s])})),
+  ...yt.map(([id,t,m,r,h,note])=>({id:"y:"+id,series:"YouTube しまじろうチャンネル公式",title:t,dur:m,role:r,src:"yt",syn:note,hana:h,url:Y(id)})),
+];
+const SRC = {prime:'<span class="badge b-prime">プライム</span>',asobo:'<span class="badge b-asobo">あそぼ</span>',yt:'<span class="badge b-yt">YouTube</span>'};
+const ROLE = {3:'<span class="role r3">主役</span>',2:'<span class="role r2">準主役</span>',1:'<span class="role r1">登場</span>'};
+const seen = JSON.parse(localStorage.getItem("hanaSeen")||"{}");
+const st = {src:"all",role:"all",seen:"all",sort:null,asc:true};
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){
+  let list = rows.filter(r=>(st.src==="all"||r.src===st.src)&&(st.role==="all"||r.role>=+st.role)&&(st.seen==="all"||!seen[r.id]));
+  if(st.sort){const k=st.sort;list=[...list].sort((a,b)=>(a[k]>b[k]?1:a[k]<b[k]?-1:0)*(st.asc?1:-1));}
+  document.getElementById("tb").innerHTML = list.map(r=>`
+    <tr class="${seen[r.id]?"seen":""}">
+      <td><input type="checkbox" data-id="${esc(r.id)}" ${seen[r.id]?"checked":""}></td>
+      <td><div class="series">${esc(r.series)}</div><a href="${r.url}" target="_blank" rel="noopener">${esc(r.title)}</a>${r.syn?`<div class="syn">${esc(r.syn)}</div>`:""}</td>
+      <td>${SRC[r.src]}</td>
+      <td class="num">${r.dur}分</td>
+      <td>${ROLE[r.role]}</td>
+      <td class="num">約${r.hana}分</td>
+    </tr>`).join("");
+  const tot = list.reduce((a,r)=>a+r.dur,0);
+  document.getElementById("count").textContent = `${list.length}本（合計 約${Math.floor(tot/60)}時間${tot%60}分）`;
+}
+for(const [gid,key] of [["fSrc","src"],["fRole","role"],["fSeen","seen"]]){
+  document.getElementById(gid).addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    st[key]=b.dataset.v; [...e.currentTarget.querySelectorAll("button")].forEach(x=>x.classList.toggle("on",x===b)); render();
+  });
+}
+document.querySelectorAll("th[data-k]").forEach(th=>th.addEventListener("click",()=>{
+  const k=th.dataset.k; st.asc = st.sort===k ? !st.asc : (k==="title"||k==="src"); st.sort=k; render();
+}));
+document.getElementById("tb").addEventListener("change",e=>{
+  if(e.target.type!=="checkbox") return;
+  const id=e.target.dataset.id; if(e.target.checked) seen[id]=1; else delete seen[id];
+  localStorage.setItem("hanaSeen",JSON.stringify(seen)); render();
+});
+render();
+</script>
+</body>
+</html>
