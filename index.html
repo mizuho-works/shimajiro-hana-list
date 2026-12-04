@@ -34,8 +34,7 @@
   .count{font-size:.85rem;color:var(--sub);margin:6px 0}
   .note{font-size:.78rem;color:var(--sub);line-height:1.6;margin-top:16px;background:#fff;border-radius:10px;padding:10px 14px}
   @media (max-width:640px){
-    .wrap{padding:10px 8px}
-    header h1{font-size:1.15rem}
+    .wrap{padding:12px 8px}
     table,thead,tbody{display:block;box-shadow:none;background:transparent}
     thead{display:none}
     tbody tr{display:grid;grid-template-columns:30px auto auto auto 1fr;align-items:center;gap:6px 8px;
@@ -49,51 +48,39 @@
     tbody td:nth-child(4)::before{content:"全"}
     tbody td:nth-child(6)::before{content:"はなちゃん "}
     tbody td:nth-child(6){justify-self:end;color:var(--pink);font-weight:bold}
-    .bar button{padding:7px 12px}
+    .bar{flex-wrap:nowrap;overflow-x:auto;gap:5px;margin-bottom:6px;scrollbar-width:none}
+    .bar::-webkit-scrollbar{display:none}
+    .bar span{flex:0 0 auto;width:2.4em;font-size:.72rem;white-space:nowrap}
+    .bar button{flex:0 0 auto;padding:5px 11px;font-size:.8rem}
   }
 </style>
 </head>
 <body>
-<header>
-  <h1>🌸 はなちゃんが出てくる しまじろうアニメ</h1>
-  <p>YouTube公式・Prime Video（プライム見放題／しまじろう と あそぼ）をまとめたリスト ｜ 2026年12月4日 調べ</p>
-</header>
 <div class="wrap">
-  <div class="legend">
-    <span><span class="badge b-prime">プライム</span> プライム会員だけで見られる</span>
-    <span><span class="badge b-asobo">あそぼ</span> 「しまじろう と あそぼ」契約中だけ見られる</span>
-    <span><span class="badge b-yt">YouTube</span> 無料（公式チャンネル）</span>
-  </div>
-  <div class="legend">
-    <span>はなちゃん度：</span>
-    <span><span class="role r3">主役</span> ほぼずっと出る</span>
-    <span><span class="role r2">準主役</span> 半分くらい</span>
-    <span><span class="role r1">登場</span> ちょっと出る</span>
-  </div>
 
   <div class="bar" id="fSrc">
-    <span>見られる場所</span>
+    <span>場所</span>
     <button data-v="all" class="on">すべて</button>
     <button data-v="prime">プライム</button>
     <button data-v="asobo">あそぼ</button>
     <button data-v="yt">YouTube</button>
   </div>
   <div class="bar" id="fRole">
-    <span>はなちゃん度</span>
+    <span>出番</span>
     <button data-v="all" class="on">すべて</button>
     <button data-v="3">主役だけ</button>
     <button data-v="2">準主役以上</button>
   </div>
   <div class="bar" id="fDur">
-    <span>動画の時間</span>
+    <span>時間</span>
     <button data-v="all" class="on">すべて</button>
-    <button data-v="0-10">10分以内</button>
+    <button data-v="0-10">〜10分</button>
     <button data-v="11-20">11〜20分</button>
     <button data-v="21-35">21〜35分</button>
-    <button data-v="36-999">36分以上</button>
+    <button data-v="36-999">36分〜</button>
   </div>
   <div class="bar" id="fSeen">
-    <span>見た？</span>
+    <span>見た</span>
     <button data-v="all" class="on">すべて</button>
     <button data-v="unseen">まだ見てない</button>
   </div>
